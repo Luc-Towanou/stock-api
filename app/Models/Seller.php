@@ -15,7 +15,21 @@ class Seller extends Model
 
     protected function casts(): array
     {
-        return ['is_active' => 'boolean'];
+        return [
+            'is_active' => 'boolean',
+            'store_id' => 'integer'
+            
+            ];
+    }
+    public function assertCanOperateIn(int $storeId): void
+    {
+        if ($this->store_id !== $storeId) {
+            throw new SellerNotInStoreException($this->id, $storeId);
+        }
+
+        if (! $this->is_active) {
+            throw new InactiveSellerException($this->id);
+        }
     }
 
     public function store(): BelongsTo

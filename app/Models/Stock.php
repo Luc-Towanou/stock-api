@@ -15,6 +15,19 @@ class Stock extends Model
     
 
     protected $fillable = ['store_id', 'article_id', 'quantity', 'low_stock_threshold'];
+    protected function casts(): array
+    {
+        return [
+            'quantity' => 'integer', 
+            'low_stock_threshold' => 'integer'
+            ];
+    }
+
+    /** Restreint la requête à la ligne de stock d'un couple magasin/article. */
+    public function scopeForStoreAndArticle(Builder $query, int $storeId, int $articleId): Builder
+    {
+        return $query->where('store_id', $storeId)->where('article_id', $articleId);
+    }
 
     public function store(): BelongsTo
     {

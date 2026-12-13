@@ -18,7 +18,11 @@ class StockMovement extends Model
 
     protected function casts(): array
     {
-        return ['type' => StockMovementType::class];
+        return [
+            'type' => StockMovementType::class,
+            'quantity' => 'integer',
+            'stock_after' => 'integer',
+            ];
     }
 
     public function operation(): BelongsTo
