@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
             StoreSeeder::class,
             ArticleSeeder::class,
             SellerSeeder::class,
+            StockSeeder::class,
         ]);
     }
 }
