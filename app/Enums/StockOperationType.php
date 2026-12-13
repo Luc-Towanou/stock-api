@@ -1,8 +1,9 @@
 <?php
 namespace App\Enums;
 enum StockOperationType: string {
-    case IN = 'in';
-    case OUT = 'out';
-    
+    case SUPPLY = 'supply';
+    case SALE = 'sale';
+    case TRANSFER = 'transfer';
+
 
 }

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Exceptions\Stock\InactiveSellerException;
+use App\Exceptions\Stock\SellerNotInStoreException;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
