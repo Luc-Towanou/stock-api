@@ -27,7 +27,7 @@ class SellerSeeder extends Seeder
     ];
 
     foreach ($sellers as $seller) {
-        Seller::updateOrCreate(['email' => $seller['email']], $seller);
+        Seller::updateOrCreate(['email' => $seller['email']], $seller + ['password' => 'password']);
     }
     }
 }

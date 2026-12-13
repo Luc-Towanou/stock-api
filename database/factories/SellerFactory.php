@@ -23,6 +23,7 @@ class SellerFactory extends Factory
             'store_id' => Store::factory(),
             'first_name' => fake()->firstName(),
             'last_name' => fake()->lastName(),
+            'password' => 'password',
             'email' => fake()->unique()->safeEmail(),
             'is_active' => true,
         ];

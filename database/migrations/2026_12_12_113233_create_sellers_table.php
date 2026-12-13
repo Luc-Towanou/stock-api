@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('store_id')->constrained()->restrictOnDelete();
             $table->string('first_name');
             $table->string('last_name');
+            $table->string('password');
             $table->string('email')->unique();
             $table->string('is_active')->default(true);
             $table->timestamps();
