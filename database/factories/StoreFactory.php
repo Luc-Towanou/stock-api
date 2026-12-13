@@ -19,6 +19,10 @@ class StoreFactory extends Factory
     {
         return [
             //
+            'code' => strtoupper(fake()->unique()->bothify('???-##')),
+            'name' => fake()->company(),
+            'address' => fake()->optional()->address(),
         ];
     }
+    
 }

@@ -1,6 +1,6 @@
 <?php
 namespace App\Enums;
-enum StockMouvementType: string {
+enum StockMovementType: string {
     case SUPPLY = 'supply';
     case SALE = 'sale';
     case TRANSFER = 'transfer';

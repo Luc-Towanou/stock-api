@@ -19,6 +19,11 @@ class ArticleFactory extends Factory
     {
         return [
             //
+            'sku' => strtoupper(fake()->unique()->bothify('???-###')),
+            'name' => fake()->words(2, true),
+            'description' => fake()->optional()->sentence(),
+            'price' => fake()->numberBetween(10, 99900), 
         ];
     }
+    
 }
